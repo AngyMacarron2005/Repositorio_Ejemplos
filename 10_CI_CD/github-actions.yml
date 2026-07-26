@@ -1,0 +1,66 @@
+name: CI/CD Pipeline
+
+# ¿Cuándo se ejecuta?
+on:
+
+  # Cuando se hace push
+  push:
+    branches:
+      - main
+
+  # Cuando se crea un Pull Request
+  pull_request:
+    branches:
+      - main
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # Descarga el repositorio
+      - name: Checkout Repository
+
+        uses: actions/checkout@v4
+
+      # Instala Python
+      - name: Setup Python
+
+        uses: actions/setup-python@v5
+
+        with:
+
+          python-version: "3.12"
+
+      # Instala dependencias
+      - name: Install Dependencies
+
+        run: |
+
+          python -m pip install --upgrade pip
+
+          pip install fastapi uvicorn
+
+      # Ejecuta pruebas
+      - name: Run Tests
+
+        run: |
+
+          echo "Ejecutando pruebas..."
+
+      # Construcción
+      - name: Build
+
+        run: |
+
+          echo "Compilando proyecto..."
+
+      # Finalización
+      - name: Finish
+
+        run: |
+
+          echo "Pipeline terminado correctamente"

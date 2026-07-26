@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+
+metadata:
+  name: ejemplo-pvc
+  namespace: ejemplo-app
+
+spec:
+
+  accessModes:
+
+    - ReadWriteOnce
+
+  resources:
+
+    requests:
+
+      storage: 1Gi
+
+
+# kubectl apply -f pvc.yaml
+# kubectl get pvc -n ejemplo-app
